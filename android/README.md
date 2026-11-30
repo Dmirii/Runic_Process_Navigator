@@ -79,9 +79,6 @@ gh release upload v1.0.0 dist/RunicNavigator-1.0.0.aab \
 Текущий релиз: https://github.com/Dmirii/Runic_Process_Navigator/releases/tag/v1.0.0
 (SHA-256 AAB: `600f01f81a4b1b61830a4b0d07eec201fb316245bfc86af730bb67840c8f6376`).
 
-При ручном запуске workflow можно передать `release_tag=v1.0.0` — тогда job
-`attach-release` приложит файлы к релизу.
-
 ## Проверка перед загрузкой
 
 ```bash
