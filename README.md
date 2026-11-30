@@ -22,9 +22,10 @@
 
 <p align="center">
   <a href="https://github.com/Dmirii/Runic_Process_Navigator/actions/workflows/ci.yml"><img src="https://github.com/Dmirii/Runic_Process_Navigator/actions/workflows/ci.yml/badge.svg?branch=arena%2F3668533d-runic-process-navigator" alt="CI"></a>
-  <img src="https://img.shields.io/badge/версия-0.1%20·%20прототип-b87c4f" alt="Версия 0.1">
-  <img src="https://img.shields.io/badge/офлайн-100%25-1e3a2f" alt="100% офлайн">
-  <img src="https://img.shields.io/badge/данные-не%20собираются-5f6c66" alt="Без сбора данных">
+</p>
+
+<p align="center">
+  <b>Прототип v0.1</b> · веб-версия работает · 100% офлайн · данные не собираются
 </p>
 
 ---
