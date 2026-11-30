@@ -28,6 +28,7 @@
   --danger-soft: #f7e8e1;
   --seg: #e8dfd2;
   --seg-hover: #dccdb9;
+  --seg-glyph: #4c5a54;
   --radius: 18px;
   --radius-sm: 12px;
   --shadow: 0 1px 2px rgba(30, 58, 47, .05), 0 18px 40px -24px rgba(30, 58, 47, .35);
@@ -53,6 +54,7 @@
   --danger-soft: #2c1d18;
   --seg: #243234;
   --seg-hover: #304447;
+  --seg-glyph: #c3cfca;
   --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 18px 40px -24px rgba(0, 0, 0, .8);
 }
 
@@ -163,8 +165,14 @@ code {
   flex: none;
 }
 
-.brand-text { display: flex; flex-direction: column; line-height: 1.12; }
-.brand-text b { font-size: 14.5px; letter-spacing: .01em; }
+.brand-text { display: flex; flex-direction: column; line-height: 1.12; min-width: 0; }
+.brand-text b {
+  font-size: 14.5px;
+  letter-spacing: .01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 .brand-text i { font-style: normal; font-size: 10.5px; color: var(--muted); letter-spacing: .06em; text-transform: uppercase; }
 
 .topbar-actions { display: flex; align-items: center; gap: 6px; }
@@ -261,19 +269,28 @@ code {
 .dial { width: 100%; height: 100%; display: block; overflow: visible; }
 .dial-track { fill: none; stroke: var(--border); stroke-width: 1; }
 
+.dseg { cursor: pointer; }
 .seg {
   fill: var(--seg);
-  cursor: pointer;
   transition: fill .16s ease;
 }
-.seg:hover { fill: var(--seg-hover); }
-.seg.is-now {
+.dseg:hover .seg { fill: var(--seg-hover); }
+.dseg.is-now .seg {
   fill: var(--accent);
   stroke: var(--accent-soft);
   stroke-width: 1.2;
   animation: node-pulse 3.6s ease-in-out infinite;
 }
-.seg:focus-visible { outline: none; stroke: var(--text); stroke-width: 2; }
+
+.seg-glyph {
+  font-family: var(--runic);
+  font-size: 14px;
+  font-weight: 400;
+  fill: var(--seg-glyph);
+  pointer-events: none;
+  user-select: none;
+}
+.dseg.is-now .seg-glyph { fill: #241a12; font-weight: 700; font-size: 15.5px; }
 
 @keyframes node-pulse {
   0%, 100% { opacity: 1; }
@@ -288,21 +305,44 @@ code {
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 0 24%;
+  padding: 0 25%;
   pointer-events: none;
+  overflow: hidden;
 }
 
 .dial-glyph {
   font-family: var(--runic);
-  font-size: clamp(40px, 13vw, 58px);
+  font-size: clamp(34px, 10.5vw, 46px);
   line-height: 1;
   color: var(--accent);
-  margin-bottom: 2px;
+  margin-bottom: 4px;
 }
 
-.dial-name { font-family: var(--display); font-size: clamp(20px, 6.4vw, 26px); font-weight: 600; }
-.dial-formula { font-size: 12px; color: var(--muted); margin-top: 1px; }
-.dial-day { font-size: 11.5px; color: var(--accent-2); margin-top: 6px; letter-spacing: .04em; }
+.dial-name {
+  font-family: var(--display);
+  font-size: clamp(18px, 5.6vw, 23px);
+  font-weight: 600;
+  line-height: 1.1;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dial-formula {
+  font-size: 11.5px;
+  line-height: 1.3;
+  color: var(--muted);
+  margin-top: 3px;
+  max-width: 100%;
+}
+.dial-day {
+  font-size: 10.5px;
+  line-height: 1.2;
+  color: var(--accent-2);
+  margin-top: 5px;
+  letter-spacing: .04em;
+  white-space: nowrap;
+}
 
 .node-line {
   text-align: center;
@@ -478,7 +518,7 @@ details summary i {
   font-weight: 700;
   font-size: 13px;
 }
-.pick-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.pick-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; overflow-wrap: anywhere; }
 .pick-main b { font-size: 14.5px; }
 .pick-main i { font-style: normal; font-size: 12px; color: var(--muted); line-height: 1.45; }
 .pick-quote { font-family: var(--display); font-size: 13px; color: var(--accent-2); margin-top: 4px; }
@@ -552,13 +592,15 @@ details summary i {
 }
 .alt:hover { border-color: var(--accent); }
 .alt-glyph { font-family: var(--runic); font-size: 22px; color: var(--accent); flex: none; }
+.alt span { min-width: 0; }
 .alt b { display: block; font-size: 13.5px; }
-.alt i { font-style: normal; font-size: 12px; color: var(--muted); }
+.alt i { font-style: normal; font-size: 12px; color: var(--muted); overflow-wrap: anywhere; }
 
 /* ---------- результат и этап ---------- */
 
 .result { padding: 18px; }
 .result-hero { display: flex; align-items: center; gap: 14px; margin-bottom: 6px; }
+.result-hero > div, .confirm-hero > div { min-width: 0; }
 .result-hero h1 { font-size: 30px; margin: 0; }
 .result-hero p { color: var(--muted); font-size: 13.5px; margin: 0; }
 .energy { color: var(--muted); font-size: 13px; margin: 10px 0 0; }
@@ -584,7 +626,8 @@ details summary i {
 }
 .book-line:hover { text-decoration: none; background: var(--surface-2); }
 .book-line-glyph { font-size: 22px; flex: none; }
-.book-line b { display: block; font-size: 13.5px; }
+.book-line > span { min-width: 0; }
+.book-line b { display: block; font-size: 13.5px; overflow-wrap: anywhere; }
 .book-line i { font-style: normal; font-size: 11.5px; color: var(--muted); }
 
 .pager { display: flex; gap: 10px; margin: 4px 0 10px; }
@@ -679,6 +722,7 @@ details summary i {
 
 .cover {
   position: relative;
+  align-self: start;
   aspect-ratio: 2 / 3;
   border-radius: 6px 10px 10px 6px;
   background:
@@ -724,9 +768,9 @@ details summary i {
 }
 
 .book-body { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; min-width: 0; }
-.book-body h3 { font-size: 16px; margin: 1px 0 0; }
-.book-sub { font-size: 12px; color: var(--accent-2); margin: 0; }
-.book-note { font-size: 12px; color: var(--muted); margin: 2px 0 6px; }
+.book-body h3 { font-size: 16px; margin: 1px 0 0; overflow-wrap: anywhere; }
+.book-sub { font-size: 12px; color: var(--accent-2); margin: 0; overflow-wrap: anywhere; }
+.book-note { font-size: 12px; color: var(--muted); margin: 2px 0 6px; overflow-wrap: anywhere; }
 .book-body .btn { margin-top: auto; }
 
 .planned ul { list-style: none; margin: 0; padding: 0 16px 8px; }
@@ -764,6 +808,7 @@ details summary i {
 .block-row:first-child { border-top: 0; padding-top: 4px; }
 .block-row:hover { text-decoration: none; color: var(--accent-2); }
 .block-range { font-size: 11px; color: var(--accent-2); width: 34px; flex: none; padding-top: 2px; letter-spacing: .04em; }
+.block-row > span { min-width: 0; }
 .block-row b { display: block; font-size: 13.5px; }
 .block-row i { font-style: normal; font-size: 11.5px; color: var(--muted); line-height: 1.4; }
 

@@ -269,18 +269,23 @@
 
   function dialSVG(state) {
     var rOut = 152;
-    var rIn = 116;
-    var gap = 1.3;
+    var rIn = 112;
+    var rGlyph = 133;
+    var gap = 1.2;
     var segs = '';
     DATA.calendar.states.forEach(function (st, i) {
       var a0 = i * 15 + gap / 2;
       var a1 = (i + 1) * 15 - gap / 2;
-      var cls = 'seg' + (st.num === state.num ? ' is-now' : '');
-      segs += '<path class="' + cls + '" d="' + segmentPath(160, 160, rOut, rIn, a0, a1) + '" ' +
-        'data-action="state" data-num="' + st.num + '"></path>';
+      var pos = polar(160, 160, rGlyph, i * 15 + 7.5);
+      var isNow = st.num === state.num;
+      segs += '<g class="dseg' + (isNow ? ' is-now' : '') + '" data-action="state" data-num="' + st.num + '">' +
+        '<path class="seg" d="' + segmentPath(160, 160, rOut, rIn, a0, a1) + '"></path>' +
+        '<text class="seg-glyph" x="' + pos[0].toFixed(1) + '" y="' + pos[1].toFixed(1) + '" ' +
+        'text-anchor="middle" dy="0.35em">' + st.glyph + '</text>' +
+        '</g>';
     });
     return '<svg class="dial" viewBox="0 0 320 320" aria-hidden="true" focusable="false">' +
-      '<circle class="dial-track" cx="160" cy="160" r="' + (rOut + 7) + '"></circle>' + segs + '</svg>';
+      '<circle class="dial-track" cx="160" cy="160" r="' + (rOut + 5) + '"></circle>' + segs + '</svg>';
   }
 
   function polar(cx, cy, r, deg) {
