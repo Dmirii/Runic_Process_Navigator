@@ -20,8 +20,10 @@ const shots = [
   ['02-diagnostics', '#diagnostics'],
   ['03-result', '#result/23'],
   ['04-runes', '#runes'],
-  ['05-rune', '#rune/23'],
-  ['06-books', '#books'],
+  // «Мир × Ты» — отличительная механика: состояние года и этап человека рядом.
+  ['05-mirror', '#today', '.mirror'],
+  // «О системе» вместо полки книг: в карточке не показываем внешний магазин.
+  ['06-about', '#about'],
 ];
 
 mkdirSync(outDir, { recursive: true });
@@ -69,13 +71,19 @@ try {
 
   const page = await context.newPage();
 
-  for (const [name, hash] of shots) {
+  for (const [name, hash, scrollTo] of shots) {
     await page.goto(`${base}/index.html${hash}`, { waitUntil: 'networkidle' });
     await page.waitForFunction(() => {
       const view = document.querySelector('#view');
       return view && view.children.length > 0;
     });
     await page.evaluate(() => document.fonts.ready);
+    if (scrollTo) {
+      await page.evaluate((selector) => {
+        const node = document.querySelector(selector);
+        if (node) node.scrollIntoView({ block: 'start' });
+      }, scrollTo);
+    }
     await page.waitForTimeout(400);
     await page.screenshot({ path: resolve(outDir, `${name}.png`), type: 'png' });
     const size = await page.evaluate(() => [window.innerWidth, window.innerHeight, window.devicePixelRatio]);
