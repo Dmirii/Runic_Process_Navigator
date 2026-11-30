@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Рунный навигатор">
+  <rect width="64" height="64" rx="14" fill="#f7f4ef"/>
+  <circle cx="32" cy="32" r="24" fill="none" stroke="#e6dbcf" stroke-width="2"/>
+  <g stroke="#b87c4f" stroke-width="3.4" stroke-linecap="round" fill="none">
+    <path d="M32 15v6M32 43v6M15 32h6M43 32h6M20 20l4 4M44 20l-4 4M20 44l4-4M44 44l-4-4"/>
+  </g>
+  <path d="M32 21.5 42.5 32 32 42.5 21.5 32Z" fill="none" stroke="#1e3a2f" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M21.5 32 15.5 45M42.5 32l6 13" fill="none" stroke="#1e3a2f" stroke-width="2.6" stroke-linecap="round"/>
+</svg>

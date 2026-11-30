@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Рунный навигатор — этапы процесса, состояние года, диагностика</title>
+  <meta name="description" content="Руны как этапы процесса: календарь состояний года, диагностика за 2 минуты, 24 карточки этапов. Офлайн, без гаданий и без сбора данных.">
+  <meta name="theme-color" content="#f7f4ef">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:title" content="Рунный навигатор">
+  <meta property="og:description" content="Второй циферблат: в каком состоянии год и на каком этапе ты. 24 этапа процесса, диагностика, календарь от солнцестояния.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/icon.svg">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icon.svg">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="stylesheet" href="css/style.css?v=1">
+</head>
+<body>
+  <a class="skip" href="#view">Перейти к содержанию</a>
+
+  <div class="app">
+    <header class="topbar">
+      <a class="brand" href="#today" aria-label="Рунный навигатор — на главный экран">
+        <span class="brand-mark" aria-hidden="true">ᛟ</span>
+        <span class="brand-text"><b>Рунный навигатор</b><i>руны как этапы процесса</i></span>
+      </a>
+      <div class="topbar-actions">
+        <button class="icon-btn" id="themeBtn" type="button" aria-label="Переключить тему">☾</button>
+        <a class="icon-btn" href="#about" aria-label="О системе">ⓘ</a>
+      </div>
+    </header>
+
+    <main id="view" tabindex="-1">
+      <noscript>
+        <section class="card empty">
+          <h2>Нужен JavaScript</h2>
+          <p>Приложение считает состояние года и этапы прямо на устройстве. Включите JavaScript, чтобы продолжить.</p>
+        </section>
+      </noscript>
+    </main>
+
+    <nav class="tabbar" aria-label="Разделы приложения">
+      <a href="#today" data-tab="today">
+        <span class="tab-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M8 3v3M16 3v3M3 9.5h18"/><circle cx="12" cy="14.5" r="1.5" fill="currentColor" stroke="none"/></svg>
+        </span>
+        Сегодня
+      </a>
+      <a href="#diagnostics" data-tab="diagnostics">
+        <span class="tab-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M15.4 8.6l-1.8 5-5 1.8 1.8-5z"/></svg>
+        </span>
+        Диагностика
+      </a>
+      <a href="#runes" data-tab="runes">
+        <span class="tab-ico" aria-hidden="true">ᚠ</span>
+        Руны
+      </a>
+      <a href="#books" data-tab="books">
+        <span class="tab-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 016.5 3H20v15H6.5A2.5 2.5 0 004 20.5z"/><path d="M4 18.5A2.5 2.5 0 016.5 16H20"/></svg>
+        </span>
+        Книги
+      </a>
+    </nav>
+  </div>
+
+  <div id="sheetRoot" aria-live="polite"></div>
+  <div id="onboarding"></div>
+
+  <script src="js/calendar.js?v=1"></script>
+  <script src="js/diagnostics.js?v=1"></script>
+  <script src="js/app.js?v=1"></script>
+</body>
+</html>
