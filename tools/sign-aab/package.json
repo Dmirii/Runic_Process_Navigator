@@ -6,6 +6,8 @@
     "sign": "node sign.mjs"
   },
   "dependencies": {
-    "apk_sign_ts": "^1.0.1"
+    "apk_sign_ts": "^1.0.1",
+    "node-forge": "^1.3.1",
+    "pako": "^3.0.1"
   }
 }

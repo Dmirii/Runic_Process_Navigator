@@ -11,14 +11,8 @@
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
-import { createRequire } from 'node:module';
-import { dirname, resolve } from 'node:path';
-import { pathToFileURL } from 'node:url';
 import { SigningKey } from 'apk_sign_ts';
-
-const require = createRequire(import.meta.url);
-const pkgEntry = require.resolve('apk_sign_ts');
-const { V1Signer } = await import(pathToFileURL(resolve(dirname(pkgEntry), 'V1Signer.js')).href);
+import { V1Signer } from './vendor/V1Signer.js';
 
 const args = new Map();
 for (let i = 2; i < process.argv.length; i += 2) {
