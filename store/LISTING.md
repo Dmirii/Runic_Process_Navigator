@@ -11,7 +11,7 @@
 | `screenshots/04-runes.png` | Скриншот 4 — справочник 24 этапов |
 | `screenshots/05-mirror.png` | Скриншот 5 — «Мир × Ты» |
 | `screenshots/06-about.png` | Скриншот 6 — «О системе» |
-| `RunicNavigator-1.0.0.aab` | Сборка (в GitHub Releases) |
+| `RunicNavigator-1.0.0.aab` | Сборка — в [GitHub Release v1.0.0](https://github.com/Dmirii/Runic_Process_Navigator/releases/tag/v1.0.0) |
 
 Все скриншоты — 1080×1920 (9:16), реальные экраны приложения, без рамок и коллажей.
 Полку книг в карточку не включаем: в кадре был бы внешний магазин, а правила RuStore

@@ -61,6 +61,27 @@ Workflow собирает AAB + APK, проверяет подпись/мани�
 скриншоты 1080×1920 (`store/screenshots`). Артефакты: `runic-navigator-aab`,
 `runic-navigator-apk`, `runic-navigator-screenshots`.
 
+## Релиз
+
+Подписанный AAB прикладывается к GitHub Release вручную (файл в git не хранится):
+
+```bash
+node tools/sign-aab/sign.mjs \
+  --in dist/app-release.aab \
+  --out dist/RunicNavigator-1.0.0.aab \
+  --keystore android/keystore/release.p12 \
+  --password-file android/keystore/store-password.txt
+
+gh release upload v1.0.0 dist/RunicNavigator-1.0.0.aab \
+  store/icon-512.png store/screenshots/*.png store/LISTING.md --clobber
+```
+
+Текущий релиз: https://github.com/Dmirii/Runic_Process_Navigator/releases/tag/v1.0.0
+(SHA-256 AAB: `600f01f81a4b1b61830a4b0d07eec201fb316245bfc86af730bb67840c8f6376`).
+
+При ручном запуске workflow можно передать `release_tag=v1.0.0` — тогда job
+`attach-release` приложит файлы к релизу.
+
 ## Проверка перед загрузкой
 
 ```bash
