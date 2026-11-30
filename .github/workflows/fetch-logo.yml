@@ -1,0 +1,30 @@
+name: fetch-logo
+on:
+  push:
+    paths:
+      - '.github/workflows/fetch-logo.yml'
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download site assets
+        run: |
+          mkdir -p store/site
+          curl -fsSL https://dimaa.ru/ -o store/site/index.html || true
+          curl -fsSL https://dimaa.ru/menu.html -o store/site/menu.html || true
+          for n in logo-64.png logo-128.png logo-192.png logo-256.png logo-512.png logo.png logo.svg favicon.ico favicon.svg; do
+            curl -fsSL "https://dimaa.ru/img/$n" -o "store/site/img-$n" || true
+            curl -fsSL "https://dimaa.ru/$n" -o "store/site/root-$n" || true
+          done
+          find store/site -type f -size 0 -delete
+          ls -lh store/site
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add store/site
+          git commit -m "chore: fetch site logo" || true
+          git push
