@@ -64,6 +64,25 @@ jobs:
           printf '%s' "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.p12"
           ls -l "$RUNNER_TEMP/release.p12"
 
+      - name: Проверить signing secrets
+        env:
+          KEYSTORE_BASE64: ${{ secrets.RUSTORE_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.RUSTORE_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.RUSTORE_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.RUSTORE_KEY_PASSWORD }}
+        run: |
+          echo "base64: ${#KEYSTORE_BASE64} символов"
+          [ -n "$STORE_PASSWORD" ] && echo "store password: задан" || { echo "::error::RUSTORE_KEYSTORE_PASSWORD пуст"; exit 1; }
+          [ -n "$KEY_ALIAS" ] && echo "alias: $KEY_ALIAS" || { echo "::error::RUSTORE_KEY_ALIAS пуст"; exit 1; }
+          [ -n "$KEY_PASSWORD" ] && echo "key password: задан" || { echo "::error::RUSTORE_KEY_PASSWORD пуст"; exit 1; }
+          printf '%s' "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/check.p12"
+          ls -l "$RUNNER_TEMP/check.p12"
+          OUT=$(keytool -list -keystore "$RUNNER_TEMP/check.p12" -storepass "$STORE_PASSWORD" -alias "$KEY_ALIAS" 2>&1) || {
+            echo "::error::keytool не открыл keystore: $(echo "$OUT" | tail -2 | tr '\n' ' ')"
+            exit 1
+          }
+          echo "$OUT" | grep -E "Alias|fingerprint" || true
+
       - name: Собрать подписанные AAB и APK
         working-directory: android
         env:
