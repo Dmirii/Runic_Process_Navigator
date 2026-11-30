@@ -10,15 +10,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Download site assets
+      - name: Download candidates
         run: |
           mkdir -p store/site
-          curl -fsSL https://dimaa.ru/ -o store/site/index.html || true
-          curl -fsSL https://dimaa.ru/menu.html -o store/site/menu.html || true
-          for n in logo-64.png logo-128.png logo-192.png logo-256.png logo-512.png logo.png logo.svg favicon.ico favicon.svg; do
-            curl -fsSL "https://dimaa.ru/img/$n" -o "store/site/img-$n" || true
-            curl -fsSL "https://dimaa.ru/$n" -o "store/site/root-$n" || true
-          done
+          echo "site:"; curl -sSL -o /dev/null -w '%{http_code}\n' https://dimaa.ru/ || true
+          echo "logo:"; curl -sSL -o /dev/null -w '%{http_code}\n' https://dimaa.ru/img/logo-64.png || true
+          curl -fsSL "https://www.google.com/s2/favicons?domain=dimaa.ru&sz=256" -o store/site/favicon-google.png || true
+          curl -fsSL "https://logo.clearbit.com/dimaa.ru?size=512" -o store/site/clearbit.png || true
+          curl -fsSL "https://s.wordpress.com/mshots/v1/https%3A%2F%2Fdimaa.ru?w=1200" -o store/site/shot.png || true
+          curl -fsSL "https://image.thum.io/get/width/1200/crop/900/https://dimaa.ru/" -o store/site/thum.png || true
           find store/site -type f -size 0 -delete
           ls -lh store/site
       - name: Commit
@@ -26,5 +26,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add store/site
-          git commit -m "chore: fetch site logo" || true
+          git commit -m "chore: fetch logo candidates" || true
           git push
