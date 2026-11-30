@@ -81,6 +81,16 @@ check('24 окна текущего цикла, первое начинаетс�
   assert.strictEqual(Calendar.fmtWindow(list[22]), '21.11–06.12');
 });
 
+check('даты окон совпадают с таблицей сайта (МСК, не зависит от пояса)', () => {
+  const list = Calendar.windows(new Date('2026-11-30T00:00:00Z'), cal);
+  const labels = list.map((w) => Calendar.fmtWindow(w));
+  assert.strictEqual(labels[0], '21.12–05.01');
+  assert.strictEqual(labels[1], '05.01–21.01');
+  assert.strictEqual(labels[2], '21.01–05.02');
+  assert.strictEqual(labels[22], '21.11–06.12');
+  assert.strictEqual(labels[23], '06.12–21.12');
+});
+
 check('длина окна ≈ 15,22 сут', () => {
   const list = Calendar.windows(new Date('2026-11-30T00:00:00Z'), cal);
   const days = (list[1].start - list[0].start) / 86400000;

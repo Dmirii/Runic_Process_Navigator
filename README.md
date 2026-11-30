@@ -48,7 +48,7 @@ python3 -m http.server 8000
 
 ```bash
 for f in js/*.js; do node --check "$f"; done
-TZ=UTC node tests/calendar.test.js      # 10 проверок: солнцестояние, узлы, окна, fail-silent
+TZ=UTC node tests/calendar.test.js      # 11 проверок: солнцестояние, узлы, окна, МСК-даты, fail-silent
 TZ=UTC node tests/diagnostics.test.js   # 7 проверок: покрытие 24/24, детерминизм, «Мир × Ты»
 ```
 

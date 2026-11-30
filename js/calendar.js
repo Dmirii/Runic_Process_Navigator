@@ -102,7 +102,7 @@
     return n < 10 ? '0' + n : String(n);
   }
 
-  /** 21.12 */
+  /** 21.12 — в часовом поясе устройства (для личных дат). */
   function fmtDayMonth(date) {
     var d = toDate(date);
     return pad(d.getDate()) + '.' + pad(d.getMonth() + 1);
@@ -114,9 +114,21 @@
     return fmtDayMonth(d) + '.' + d.getFullYear();
   }
 
-  /** 21.12–05.01 */
+  /**
+   * Окна года показываем по московскому времени (UTC+3) — так же, как таблица
+   * на dimaa.ru и в книгах. Состояние при этом считается по UTC: момент один
+   * для всех, а дата окна — его московская подпись.
+   */
+  var MSK_OFFSET = 3 * 3600000;
+
+  function fmtDayMonthMsk(date) {
+    var d = new Date(toDate(date).getTime() + MSK_OFFSET);
+    return pad(d.getUTCDate()) + '.' + pad(d.getUTCMonth() + 1);
+  }
+
+  /** 21.12–05.01 (МСК) */
   function fmtWindow(win) {
-    return fmtDayMonth(win.start) + '–' + fmtDayMonth(win.end);
+    return fmtDayMonthMsk(win.start) + '–' + fmtDayMonthMsk(win.end);
   }
 
   function plural(n, one, few, many) {
@@ -147,6 +159,7 @@
     windows: windows,
     cycleStart: cycleStart,
     fmtDayMonth: fmtDayMonth,
+    fmtDayMonthMsk: fmtDayMonthMsk,
     fmtDate: fmtDate,
     fmtWindow: fmtWindow,
     daysLabel: daysLabel,
