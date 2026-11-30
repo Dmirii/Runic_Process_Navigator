@@ -79,6 +79,21 @@ gh release upload v1.0.0 dist/RunicNavigator-1.0.0.aab \
 Текущий релиз: https://github.com/Dmirii/Runic_Process_Navigator/releases/tag/v1.0.0
 (SHA-256 AAB: `600f01f81a4b1b61830a4b0d07eec201fb316245bfc86af730bb67840c8f6376`).
 
+## GitHub Actions secrets
+
+Чтобы CI собирал сразу подписанные AAB/APK, добавьте в
+**Settings → Secrets and variables → Actions** четыре секрета:
+
+| Секрет | Значение |
+|---|---|
+| `RUSTORE_KEYSTORE_BASE64` | содержимое `android/keystore/release.p12.b64` одной строкой |
+| `RUSTORE_KEYSTORE_PASSWORD` | пароль из `android/keystore/store-password.txt` |
+| `RUSTORE_KEY_ALIAS` | `runicnavigator` |
+| `RUSTORE_KEY_PASSWORD` | тот же пароль |
+
+Секреты не выводятся в логи. Если `RUSTORE_KEYSTORE_BASE64` не задан, workflow
+собирает unsigned AAB для локальной подписи.
+
 ## Публикация в RuStore
 
 Пошаговый проход по консоли и готовые тексты — `store/RUSTORE_UPLOAD.md`.
