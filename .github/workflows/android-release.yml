@@ -152,7 +152,7 @@ jobs:
           if-no-files-found: error
 
   publish:
-    name: Артефакты в ветку
+    name: Скриншоты в ветку
     needs: [build, screenshots]
     runs-on: ubuntu-latest
     permissions:
@@ -162,12 +162,6 @@ jobs:
         with:
           ref: ${{ github.ref_name }}
 
-      - name: Скачать AAB
-        uses: actions/download-artifact@v4
-        with:
-          name: runic-navigator-aab
-          path: dist
-
       - name: Скачать скриншоты
         uses: actions/download-artifact@v4
         with:
@@ -176,48 +170,14 @@ jobs:
 
       - name: Закоммитить в ветку
         run: |
-          ls -lh dist store/screenshots
+          ls -lh store/screenshots
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f dist/*.aab
           git add store/screenshots
           if git diff --cached --quiet; then
             echo "Нечего коммитить"
             exit 0
           fi
-          git commit -m "build: unsigned AAB и скриншоты [skip ci]"
+          git commit -m "build: скриншоты 1080×1920 [skip ci]"
           git push origin "HEAD:${{ github.ref_name }}"
 
-  attach-release:
-    name: Файлы в GitHub Release
-    needs: [build, screenshots]
-    if: inputs.release_tag != ''
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Проверить подписанный AAB
-        run: |
-          test -f dist/RunicNavigator-1.0.0.aab
-          ls -lh dist/RunicNavigator-1.0.0.aab store/icon-512.png store/screenshots/*.png
-
-      - name: Проверить AAB через bundletool
-        run: |
-          curl -fsSL -o "$RUNNER_TEMP/bundletool.jar" \
-            https://github.com/google/bundletool/releases/download/1.18.3/bundletool-all-1.18.3.jar
-          java -jar "$RUNNER_TEMP/bundletool.jar" validate \
-            --bundle=dist/RunicNavigator-1.0.0.aab
-
-      - name: Загрузить файлы в релиз
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          gh release view "${{ inputs.release_tag }}" >/dev/null
-          gh release upload "${{ inputs.release_tag }}" \
-            dist/RunicNavigator-1.0.0.aab \
-            store/icon-512.png \
-            store/screenshots/*.png \
-            store/LISTING.md \
-            --clobber

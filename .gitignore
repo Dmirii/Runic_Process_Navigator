@@ -6,6 +6,10 @@ android/local.properties
 android/app/src/main/assets/www/
 android/keystore/
 
+# Build artifacts
+result/
+dist/
+
 # Signing artifacts
 *.jks
 *.keystore
