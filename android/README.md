@@ -79,6 +79,29 @@ gh release upload v1.0.0 dist/RunicNavigator-1.0.0.aab \
 Текущий релиз: https://github.com/Dmirii/Runic_Process_Navigator/releases/tag/v1.0.0
 (SHA-256 AAB: `600f01f81a4b1b61830a4b0d07eec201fb316245bfc86af730bb67840c8f6376`).
 
+## Публикация в RuStore
+
+Пошаговый проход по консоли и готовые тексты — `store/RUSTORE_UPLOAD.md`.
+
+При первой загрузке **AAB** RuStore попросит экспорт ключа через PEPK:
+
+```bash
+java -jar android/keystore/pepk.jar \
+  --keystore android/keystore/release.jks \
+  --alias runicnavigator \
+  --output android/keystore/pepk_out.zip \
+  --encryptionkey=ТОКЕН_ИЗ_КОНСОЛИ \
+  --include-cert
+
+keytool -export -rfc -alias runicnavigator \
+  -file android/keystore/upload_cert.pem \
+  -keystore android/keystore/release.jks
+```
+
+`release.jks` — тот же ключ, что `release.p12`, в формате JKS (alias `runicnavigator`,
+пароль в `store-password.txt`). Обёртка: `tools/rustore-pepk.sh <токен>`.
+Загрузить в консоль нужно `pepk_out.zip` и `upload_cert.pem`, затем сам AAB.
+
 ## Проверка перед загрузкой
 
 ```bash
