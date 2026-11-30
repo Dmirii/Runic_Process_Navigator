@@ -1,6 +1,22 @@
 name: Android release
 
 on:
+  # На ветках — автосборка при изменениях Android/веба, чтобы проверять сборку до merge.
+  # workflow_dispatch появится в списке после попадания файла в main.
+  push:
+    branches-ignore: [main]
+    paths:
+      - "android/**"
+      - "tools/screenshots/**"
+      - "tools/icons/**"
+      - "tools/sign-aab/**"
+      - ".github/workflows/android-release.yml"
+      - "index.html"
+      - "privacy.html"
+      - "css/**"
+      - "js/**"
+      - "data/**"
+      - "assets/**"
   workflow_dispatch:
     inputs:
       version_code:
