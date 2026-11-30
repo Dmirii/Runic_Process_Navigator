@@ -1,0 +1,11 @@
+{
+  "name": "runic-sign-aab",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "sign": "node sign.mjs"
+  },
+  "dependencies": {
+    "apk_sign_ts": "^1.0.1"
+  }
+}
