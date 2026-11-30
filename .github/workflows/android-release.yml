@@ -61,21 +61,24 @@ jobs:
             echo "::warning::Keystore не задан — собираем unsigned AAB для локальной подписи."
             exit 0
           fi
-          printf '%s' "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.p12"
+          printf '%s' "$KEYSTORE_BASE64" | tr -d '\r\n ' | base64 -d > "$RUNNER_TEMP/release.p12"
           ls -l "$RUNNER_TEMP/release.p12"
 
       - name: Проверить signing secrets
         env:
           KEYSTORE_BASE64: ${{ secrets.RUSTORE_KEYSTORE_BASE64 }}
-          STORE_PASSWORD: ${{ secrets.RUSTORE_KEYSTORE_PASSWORD }}
-          KEY_ALIAS: ${{ secrets.RUSTORE_KEY_ALIAS }}
-          KEY_PASSWORD: ${{ secrets.RUSTORE_KEY_PASSWORD }}
+          STORE_PASSWORD_RAW: ${{ secrets.RUSTORE_KEYSTORE_PASSWORD }}
+          KEY_ALIAS_RAW: ${{ secrets.RUSTORE_KEY_ALIAS }}
+          KEY_PASSWORD_RAW: ${{ secrets.RUSTORE_KEY_PASSWORD }}
         run: |
+          STORE_PASSWORD=$(printf '%s' "$STORE_PASSWORD_RAW" | tr -d '\r\n')
+          KEY_ALIAS=$(printf '%s' "$KEY_ALIAS_RAW" | tr -d '\r\n')
+          KEY_PASSWORD=$(printf '%s' "$KEY_PASSWORD_RAW" | tr -d '\r\n')
           echo "base64: ${#KEYSTORE_BASE64} символов"
-          [ -n "$STORE_PASSWORD" ] && echo "store password: задан" || { echo "::error::RUSTORE_KEYSTORE_PASSWORD пуст"; exit 1; }
+          [ -n "$STORE_PASSWORD" ] && echo "store password: задан (${#STORE_PASSWORD} символов)" || { echo "::error::RUSTORE_KEYSTORE_PASSWORD пуст"; exit 1; }
           [ -n "$KEY_ALIAS" ] && echo "alias: $KEY_ALIAS" || { echo "::error::RUSTORE_KEY_ALIAS пуст"; exit 1; }
-          [ -n "$KEY_PASSWORD" ] && echo "key password: задан" || { echo "::error::RUSTORE_KEY_PASSWORD пуст"; exit 1; }
-          printf '%s' "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/check.p12"
+          [ -n "$KEY_PASSWORD" ] && echo "key password: задан (${#KEY_PASSWORD} символов)" || { echo "::error::RUSTORE_KEY_PASSWORD пуст"; exit 1; }
+          printf '%s' "$KEYSTORE_BASE64" | tr -d '\r\n ' | base64 -d > "$RUNNER_TEMP/check.p12"
           ls -l "$RUNNER_TEMP/check.p12"
           OUT=$(keytool -list -keystore "$RUNNER_TEMP/check.p12" -storepass "$STORE_PASSWORD" -alias "$KEY_ALIAS" 2>&1) || {
             echo "::error::keytool не открыл keystore: $(echo "$OUT" | tail -2 | tr '\n' ' ')"
@@ -89,10 +92,13 @@ jobs:
           VERSION_CODE: ${{ inputs.version_code }}
           VERSION_NAME: ${{ inputs.version_name }}
           RUSTORE_KEYSTORE_PATH: ${{ secrets.RUSTORE_KEYSTORE_BASE64 != '' && format('{0}/release.p12', runner.temp) || '' }}
-          RUSTORE_KEYSTORE_PASSWORD: ${{ secrets.RUSTORE_KEYSTORE_PASSWORD }}
-          RUSTORE_KEY_ALIAS: ${{ secrets.RUSTORE_KEY_ALIAS }}
-          RUSTORE_KEY_PASSWORD: ${{ secrets.RUSTORE_KEY_PASSWORD }}
+          RAW_KEYSTORE_PASSWORD: ${{ secrets.RUSTORE_KEYSTORE_PASSWORD }}
+          RAW_KEY_ALIAS: ${{ secrets.RUSTORE_KEY_ALIAS }}
+          RAW_KEY_PASSWORD: ${{ secrets.RUSTORE_KEY_PASSWORD }}
         run: |
+          export RUSTORE_KEYSTORE_PASSWORD=$(printf '%s' "$RAW_KEYSTORE_PASSWORD" | tr -d '\r\n')
+          export RUSTORE_KEY_ALIAS=$(printf '%s' "$RAW_KEY_ALIAS" | tr -d '\r\n')
+          export RUSTORE_KEY_PASSWORD=$(printf '%s' "$RAW_KEY_PASSWORD" | tr -d '\r\n')
           gradle :app:bundleRelease :app:assembleRelease :app:assembleDebug --no-daemon --stacktrace
 
       - name: Проверить артефакты
