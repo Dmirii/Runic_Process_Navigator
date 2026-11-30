@@ -18,7 +18,7 @@ const fixedNow = new Date('2026-11-30T12:00:00+03:00').getTime();
 const shots = [
   ['01-today', '#today'],
   ['02-diagnostics', '#diagnostics'],
-  ['03-result', '#result/23'],
+  ['03-result', '#result/7'],
   ['04-runes', '#runes'],
   // «Мир × Ты» — отличительная механика: состояние года и этап человека рядом.
   ['05-mirror', '#today', '.mirror'],
@@ -60,7 +60,7 @@ try {
     window.Date = FixedDate;
     try {
       localStorage.setItem('rn.v1', JSON.stringify({
-        stage: { num: 23, at: '2026-11-30T09:00:00.000Z' },
+        stage: { num: 7, at: '2026-11-30T09:00:00.000Z' },
         theme: 'light',
         onboarded: true,
       }));
@@ -81,7 +81,13 @@ try {
     if (scrollTo) {
       await page.evaluate((selector) => {
         const node = document.querySelector(selector);
-        if (node) node.scrollIntoView({ block: 'start' });
+        if (!node) return;
+        const header = document.querySelector('.topbar');
+        const offset = (header ? header.getBoundingClientRect().height : 0) + 12;
+        window.scrollTo({
+          top: node.getBoundingClientRect().top + window.scrollY - offset,
+          behavior: 'auto',
+        });
       }, scrollTo);
     }
     await page.waitForTimeout(400);
