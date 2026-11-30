@@ -81,7 +81,9 @@ jobs:
           printf '%s' "$KEYSTORE_BASE64" | tr -d '\r\n ' | base64 -d > "$RUNNER_TEMP/check.p12"
           ls -l "$RUNNER_TEMP/check.p12"
           OUT=$(keytool -list -keystore "$RUNNER_TEMP/check.p12" -storepass "$STORE_PASSWORD" -alias "$KEY_ALIAS" 2>&1) || {
-            echo "::error::keytool не открыл keystore: $(echo "$OUT" | tail -2 | tr '\n' ' ')"
+            P12_SHA=$(sha256sum "$RUNNER_TEMP/check.p12" | cut -c1-16)
+            PASS_SHA=$(printf '%s' "$STORE_PASSWORD" | sha256sum | cut -c1-16)
+            echo "::error::keytool не открыл keystore: $(echo "$OUT" | tail -1) | b64=${#KEYSTORE_BASE64} p12_sha=$P12_SHA pass_len=${#STORE_PASSWORD} pass_sha=$PASS_SHA alias=$KEY_ALIAS"
             exit 1
           }
           echo "$OUT" | grep -E "Alias|fingerprint" || true
