@@ -53,6 +53,11 @@ TZ=UTC node tests/calendar.test.js      # 11 проверок: солнцест�
 TZ=UTC node tests/diagnostics.test.js   # 7 проверок: покрытие 24/24, детерминизм, «Мир × Ты»
 ```
 
+## Правило кэша
+
+При каждом изменении `css/*` или `js/*` увеличивайте `?v=N` в `index.html` (и `privacy.html`) —
+иначе GitHub Pages до 10 минут отдаёт старую версию.
+
 ## Структура
 
 ```
