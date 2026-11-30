@@ -163,7 +163,7 @@ RuStore не подписывает AAB вашим ключом «молча»: 
 
 1. В консоли нажмите «Скачать pepk.jar» и скопируйте **encryption token**.
 2. Положите `pepk.jar` в `android/keystore/`.
-3. В терминале:
+3. В терминале — официальный PEPK:
 
 ```bash
 java -jar android/keystore/pepk.jar \
@@ -172,6 +172,18 @@ java -jar android/keystore/pepk.jar \
   --output android/keystore/pepk_out.zip \
   --encryptionkey=ВАШ_ТОКЕН \
   --include-cert
+```
+
+Если Java нет, тот же PEPK-совместимый ZIP собирает локальный скрипт (без сети,
+ключ не покидает машину):
+
+```bash
+node tools/rustore-pepk.mjs \
+  --token ВАШ_ТОКЕН \
+  --keystore android/keystore/release.p12 \
+  --password-file android/keystore/store-password.txt \
+  --cert android/keystore/upload_cert.pem \
+  --out android/keystore/pepk_out.zip
 ```
 
 4. Сертификат загрузки:
@@ -183,12 +195,18 @@ keytool -export -rfc -alias runicnavigator \
 ```
 
 5. Загрузите в консоль `pepk_out.zip` и `upload_cert.pem`.
+   Готовый сертификат: [`store/rustore-upload-cert.pem`](rustore-upload-cert.pem)
+   (SHA-256 `93:3D:12:8F:FF:96:A1:B8:B9:7E:AC:88:B1:9E:68:DB:B3:7E:A0:B5:CE:31:A1:A8:7F:E5:05:65:CA:5A:4C:40`).
 6. Дождитесь проверки ключа — после неё станет доступна загрузка AAB.
 
 Готовый JKS уже лежит в `android/keystore/release.jks` (alias `runicnavigator`,
 пароль — в `android/keystore/store-password.txt`, тот же, что у `.p12`).
 Скрипт-обёртка: `tools/rustore-pepk.sh <токен>`.
 Если терминала нет — пришлите токен и `pepk.jar`, экспорт выполню здесь.
+
+Важно: в поле «подпись приложения» RuStore ждёт **ZIP из PEPK + PEM**, а не сам
+`release.jks`. JKS — исходник, из него PEPK и делает ZIP. Не загружайте `.jks`
+в поле для ZIP: консоль его не примет.
 
 **Альтернатива:** загрузить не AAB, а подписанный APK — тогда PEPK не нужен.
 Скажите, если нужен этот путь: подготовлю APK и проверю подпись.

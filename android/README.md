@@ -99,8 +99,21 @@ keytool -export -rfc -alias runicnavigator \
 ```
 
 `release.jks` — тот же ключ, что `release.p12`, в формате JKS (alias `runicnavigator`,
-пароль в `store-password.txt`). Обёртка: `tools/rustore-pepk.sh <токен>`.
+пароль в `store-password.txt`). Обёртка для официального PEPK: `tools/rustore-pepk.sh <токен>`.
+
+Без Java тот же формат собирает `tools/rustore-pepk.mjs`:
+
+```bash
+node tools/rustore-pepk.mjs \
+  --token ТОКЕН_ИЗ_КОНСОЛИ \
+  --keystore android/keystore/release.p12 \
+  --password-file android/keystore/store-password.txt \
+  --cert android/keystore/upload_cert.pem \
+  --out android/keystore/pepk_out.zip
+```
+
 Загрузить в консоль нужно `pepk_out.zip` и `upload_cert.pem`, затем сам AAB.
+Сертификат также лежит в `store/rustore-upload-cert.pem`.
 
 ## Проверка перед загрузкой
 
