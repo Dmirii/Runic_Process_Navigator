@@ -183,3 +183,29 @@ jobs:
           fi
           git commit -m "build: unsigned AAB и скриншоты [skip ci]"
           git push origin "HEAD:${{ github.ref_name }}"
+
+  attach-release:
+    name: Файлы в GitHub Release
+    needs: [build, screenshots]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Проверить подписанный AAB
+        run: |
+          test -f dist/RunicNavigator-1.0.0.aab
+          ls -lh dist/RunicNavigator-1.0.0.aab store/icon-512.png store/screenshots/*.png
+
+      - name: Загрузить файлы в релиз
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view v1.0.0 >/dev/null
+          gh release upload v1.0.0 \
+            dist/RunicNavigator-1.0.0.aab \
+            store/icon-512.png \
+            store/screenshots/*.png \
+            store/LISTING.md \
+            --clobber
