@@ -23,6 +23,20 @@ Android WebView → подписанный `.aab` для RuStore. 100% офла�
   дисклеймер, «Об авторах», политика конфиденциальности.
 - Тёмная тема, онбординг, рунический шрифт в комплекте (OFL), доступность с клавиатуры.
 
+## Публикация на GitHub Pages
+
+Pages в этом репозитории ещё не включён — включите один раз в настройках:
+
+1. **Settings → Pages → Build and deployment**
+2. Source: **Deploy from a branch**
+3. Branch: **`arena/3668533d-runic-process-navigator`**, папка **`/ (root)`** → **Save**
+4. Через 1–2 минуты приложение будет доступно:
+   `https://dmirii.github.io/Runic_Process_Navigator/`
+
+После слияния в `main` можно переключить Source на **GitHub Actions** — тогда деплоем
+управляет [`.github/workflows/pages.yml`](.github/workflows/pages.yml) и проверки
+запускаются перед публикацией.
+
 ## Локальный запуск
 
 ```bash

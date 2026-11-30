@@ -625,7 +625,7 @@ details summary i {
 
 .rune-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
   gap: 10px;
 }
 
@@ -889,6 +889,7 @@ details summary i {
 .onb {
   position: absolute;
   inset: 0;
+  overflow-y: auto;
   background:
     radial-gradient(700px 420px at 50% -10%, var(--accent-soft), transparent 70%),
     var(--bg);
@@ -899,6 +900,7 @@ details summary i {
 
 .onb-card {
   width: 100%;
+  margin: auto;
   max-width: 460px;
   background: var(--surface);
   border: 1px solid var(--border);
