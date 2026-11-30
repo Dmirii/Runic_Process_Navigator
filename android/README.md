@@ -142,3 +142,4 @@ aapt2 dump permissions app-release.apk
 ```
 
 В `aapt2 dump permissions` не должно быть `android.permission.INTERNET`.
+
