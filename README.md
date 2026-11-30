@@ -25,7 +25,7 @@
 </p>
 
 <p align="center">
-  <b>Прототип v0.1</b> · веб-версия работает · 100% офлайн · данные не собираются<br>
+  <b>Веб-версия v0.1</b> · <b>Android 1.0.0</b> · 100% офлайн · данные не собираются<br>
   <b>Бесплатно</b> · без покупок и рекламы · Android 8.0+
 </p>
 
@@ -78,6 +78,18 @@
   Сохранённый этап и тема лежат только в `localStorage` устройства.
 - Тёмная тема, онбординг, доступность с клавиатуры, рунический шрифт в комплекте
   (сабсет Noto Sans Runic, OFL, 6,6 КБ).
+
+## Android-релиз 1.0.0
+
+Подписанный AAB и файлы карточки — в [GitHub Release v1.0.0](https://github.com/Dmirii/Runic_Process_Navigator/releases/tag/v1.0.0):
+`RunicNavigator-1.0.0.aab`, иконка 512×512, шесть скриншотов 1080×1920, тексты карточки.
+
+- `applicationId` — `ru.dimaa.runicnavigator`, `versionCode 1`, `versionName 1.0.0`
+- `minSdk 26` (Android 8.0), `targetSdk 35`, **без разрешения `INTERNET`**
+- Подпись JAR v1 (SHA-256), проверка `keytool` и `bundletool validate`
+- SHA-256 AAB: `600f01f81a4b1b61830a4b0d07eec201fb316245bfc86af730bb67840c8f6376`
+
+Сборка и подпись — [android/README.md](android/README.md), карточка — [store/LISTING.md](store/LISTING.md).
 
 ## Соответствие RuStore
 

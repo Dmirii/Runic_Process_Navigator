@@ -141,6 +141,16 @@ RuStore **нет ссылок на сторонние магазины и вит
 
 ---
 
+## Собранный релиз 1.0.0
+
+- AAB подписан ключом проекта (JAR v1, SHA-256), сертификат `CN=Runic Navigator`;
+  проверен `keytool -printcert -jarfile` и `bundletool validate`.
+- SHA-256: `600f01f81a4b1b61830a4b0d07eec201fb316245bfc86af730bb67840c8f6376`.
+- `minSdk 26`, `targetSdk 35`, `versionCode 1`, `versionName 1.0.0`, без `INTERNET`.
+- Файлы: [GitHub Release v1.0.0](https://github.com/Dmirii/Runic_Process_Navigator/releases/tag/v1.0.0).
+- Скриншоты: `store/screenshots/01-today.png` … `06-about.png` (1080×1920).
+  Полка книг в карточку не включена — чтобы не показывать внешний магазин в метаданных.
+
 ## Источники
 
 1. [Правила модерации RuStore — требования к приложениям](https://www.rustore.ru/help/developers/publishing-and-verifying-apps/requirement-apps)

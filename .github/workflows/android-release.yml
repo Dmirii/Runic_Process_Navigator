@@ -27,6 +27,10 @@ on:
         description: "versionName (например, 1.0.0)"
         required: true
         default: "1.0.0"
+      release_tag:
+        description: "Тег GitHub Release для прикрепления файлов (пусто — не прикреплять)"
+        required: false
+        default: ""
 
 permissions:
   contents: read
@@ -187,6 +191,7 @@ jobs:
   attach-release:
     name: Файлы в GitHub Release
     needs: [build, screenshots]
+    if: inputs.release_tag != ''
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -209,8 +214,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release view v1.0.0 >/dev/null
-          gh release upload v1.0.0 \
+          gh release view "${{ inputs.release_tag }}" >/dev/null
+          gh release upload "${{ inputs.release_tag }}" \
             dist/RunicNavigator-1.0.0.aab \
             store/icon-512.png \
             store/screenshots/*.png \
