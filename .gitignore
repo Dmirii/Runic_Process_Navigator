@@ -1,0 +1,31 @@
+# Android build
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/app/src/main/assets/www/
+android/keystore/
+
+# Build artifacts
+result/
+dist/
+
+# Signing artifacts
+*.jks
+*.keystore
+*.p12
+*.pem
+!store/rustore-upload-cert.pem
+*.aab
+*.apk
+
+# Node tooling
+tools/**/node_modules/
+tools/**/package-lock.json.bak
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+*.iml
+.vscode/
