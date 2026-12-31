@@ -8,12 +8,14 @@ import android.graphics.Color
 import android.net.Uri
 import android.os.Bundle
 import android.view.View
+import android.view.ViewGroup
 import android.webkit.WebResourceError
 import android.webkit.WebResourceRequest
 import android.webkit.WebResourceResponse
 import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import android.widget.FrameLayout
 import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AppCompatActivity
@@ -112,7 +114,22 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
-        ViewCompat.setOnApplyWindowInsetsListener(webView) { view, insets ->
+        // Контент WebView не должен уходить под системные панели. Паддинг задаём
+        // корневому контейнеру, а не самому WebView: у WebView padding не всегда
+        // уменьшает viewport для position: fixed, из-за чего нижняя навигация
+        // оказывалась под системным navigation bar.
+        val root = FrameLayout(this).apply {
+            setBackgroundColor(ContextCompat.getColor(context, R.color.bg))
+        }
+        root.addView(
+            webView,
+            FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.MATCH_PARENT
+            )
+        )
+
+        ViewCompat.setOnApplyWindowInsetsListener(root) { view, insets ->
             val bars = insets.getInsets(
                 WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
             )
@@ -120,7 +137,8 @@ class MainActivity : AppCompatActivity() {
             insets
         }
 
-        setContentView(webView)
+        setContentView(root)
+        ViewCompat.requestApplyInsets(root)
 
         if (savedInstanceState == null) {
             webView.loadUrl(START_URL)
