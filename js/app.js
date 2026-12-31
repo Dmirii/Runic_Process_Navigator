@@ -549,7 +549,7 @@
       html += '<li><span>' + b.num + '</span>' + esc(b.title) + '</li>';
     });
     html += '</ul><a class="btn btn-small" href="https://dimaa.ru/feedback.html" target="_blank" rel="noopener noreferrer">Сообщить о выходе ↗</a></details>';
-    html += '<p class="micro">Ссылки ведут на Литрес и открываются в браузере. Внутри приложения книги не продаются, цены не показываются.</p>';
+    html += '<p class="micro">Покупка и чтение — на стороне Литрес. Приложение не принимает платежи и не показывает цены.</p>';
     return html;
   }
 

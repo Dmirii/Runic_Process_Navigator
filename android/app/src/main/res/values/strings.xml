@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Рунный навигатор</string>
+    <string name="load_error">Не удалось открыть приложение. Попробуйте перезапустить.</string>
+    <string name="no_browser">Не найдено приложение для открытия ссылки</string>
+</resources>
