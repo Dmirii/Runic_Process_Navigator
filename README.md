@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/icon.svg" width="104" height="104" alt="Рунный навигатор">
+  <img src="assets/icon-512.png" width="104" height="104" alt="Рунный навигатор">
 </p>
 
 <h1 align="center">Рунный навигатор</h1>
