@@ -39,6 +39,8 @@ jobs:
   build:
     name: AAB + APK
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
 
@@ -137,6 +139,33 @@ jobs:
           name: runic-navigator-debug-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
+
+      - name: Подготовить файлы GitHub Release
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          VERSION="${{ inputs.version_name }}"
+          mkdir -p release-assets
+          cp android/app/build/outputs/apk/release/*.apk "release-assets/RunicNavigator-$VERSION.apk"
+          cp android/app/build/outputs/bundle/release/app-release.aab "release-assets/RunicNavigator-$VERSION.aab"
+          (cd release-assets && sha256sum RunicNavigator-"$VERSION".* > SHA256SUMS.txt)
+          ls -lh release-assets
+
+      - name: Опубликовать GitHub Release
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          VERSION="${{ inputs.version_name }}"
+          TAG="v$VERSION"
+          NOTES="Сборка из main: офлайн-приложение, без разрешения INTERNET. APK — для установки на Android, AAB — для RuStore, SHA256SUMS.txt — для проверки файлов."
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" release-assets/* --clobber
+          else
+            gh release create "$TAG" release-assets/* \
+              --title "Рунный навигатор $VERSION" \
+              --notes "$NOTES" \
+              --target "$GITHUB_SHA"
+          fi
 
   screenshots:
     name: Скриншоты 1080×1920
